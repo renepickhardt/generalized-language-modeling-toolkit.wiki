@@ -4,7 +4,6 @@ This page gives an overview of the redesign of the typology project by describin
 
 1. Parse data sets
 1. Build absolute sequences
-
 1. Count absolute sequences
 1. Build sequences that are needed for Modified Kneser-Ney smoothing
 1. Calculate Modified Kneser-Ney smoothed values
@@ -39,8 +38,11 @@ _The parser API is work in progress._
 ### Build absolute sequences
 
 Idea: Run this Class as a Thread for every type of sequence
+
 But: No way to input the parsed text into all open threads at the same time (too many open writers)
+
 So: Read from file
+
 Also: IndexBuilder needs to be synchronized so the index is built only once
 
 **Input:**
@@ -70,8 +72,15 @@ Also: IndexBuilder needs to be synchronized so the index is built only once
 * Pattern which colum to keep (e.g. {1,2,3} to keep column 1,2, and 3)
 
 **Output:** 
+* `OutputStream` with shortened sequences as an input for previous class
 
 ### Calculate Modified Kneser-Ney smoothed values
+Note: Doing this in parallel would not be useful since the HDD is the bottleneck
+
 **Input:**
+* Different `InputStreams` to be aggregated
+* ...
+
 **Output:**
+* `OutputStream` with smoothed values
 ### Evaluate the resulting language models
