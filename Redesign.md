@@ -4,6 +4,7 @@ This page gives an overview of the redesign of the typology project by describin
 
 1. Parse data sets
 1. Build absolute sequences
+
 1. Count absolute sequences
 1. Build sequences that are needed for Modified Kneser-Ney smoothing
 1. Calculate Modified Kneser-Ney smoothed values
@@ -38,23 +39,38 @@ _The parser API is work in progress._
 ### Build absolute sequences
 
 Idea: Run this Class as a Thread for every type of sequence
+But: No way to input the parsed text into all open threads at the same time (too many open writers)
+So: Read from file
+Also: IndexBuilder needs to be synchronized so the index is built only once
 
 **Input:**
-* `InputStream` with: 
-  * One sentence per line
-  * Exact one white space between each word
-* Pattern
-* Index (if existent)
+* File to be split (No InputStream since a index may has to be build)
+* Word delimiter (`\s`, `\t` ...)
+* Pattern (integer vs. binary String vs. char/boolean-array)
+* Name of folder that will be created inside the input file directory (e.g. `"absolute"`)
 
 **Output:**
-* 
+* Index which is stored in the same directory as the input file
+* Sequences split to files according to the index (folder structure e.g.: ../absolute/pattern/files)
 
 ### Count absolute sequences
-**Input:**
+**Input:** 
+* `InputStream`: 
+  * One sequence per line
+  * File is smaller than 2GB
+
 **Output:**
+* `OutputStream`:
+  * Sequence `\t` count
+  * Sorted alphabetically (for Kneser-Ney aggregation: Can't store all files that have to be aggregated in the RAM at the same time)
+
 ### Build sequences that are needed for Modified Kneser-Ney smoothing
 **Input:**
-**Output:**
+* Directory with counted sequences
+* Pattern which colum to keep (e.g. {1,2,3} to keep column 1,2, and 3)
+
+**Output:** 
+
 ### Calculate Modified Kneser-Ney smoothed values
 **Input:**
 **Output:**
