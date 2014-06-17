@@ -24,7 +24,7 @@ Param Short | Param Long | Param Describtion
 `-c` | `--no-contcounts` | If set, will not aggreagte continuation counts.
  | `--keep-temp` | If set, will not delete temp files.
 
-**###TODO###**: Options for `UNK` and `BOS`/`EOS`.
+**###TODO###**: Options for `UNK`, `BOS`/`EOS` and Vocab?
 
 ### glmtk
 
