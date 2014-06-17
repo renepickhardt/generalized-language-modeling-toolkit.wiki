@@ -19,8 +19,8 @@ Param Short | Param Long | Param Describtion
 `-o`&nbsp;`<outputdir>` | `--output`&nbsp;`<outputdir>` | Set output directory to *outputdir*. (*Default: Same as input file with extension*).
 `-n`&nbsp;`<N>` | `--model-length`&nbsp;`<N>` | Compute n-grams up to model length *N*. (*Default: N=5*).
 `-t` | `--count-pos` | If set, will include counts of part of speeches.
-`-T` | `--tag-pos` | If set, corpus will be part of speech tagged before counting (*automatically sets -t*).
-`-p`&nbsp;`<Patterns>` | `--patterns`&nbsp;`<Patterns` | Controls what type of skipped n-grams should be counted. Possible Values:<br/>&nbsp;&nbsp;&nbsp;&nbsp;`noskp`: No Skips<br/>&nbsp;&nbsp;&nbsp;&nbsp;`cmbskp`: Skips placed combinatorially at all positions. (*Default*)<br/>**###TODO###**: addional options?
+`-T` | `--tag-pos` | If set, corpus will be part of speech tagged before counting (*automatically sets* `-t`).
+`-p`&nbsp;`<Patterns>` | `--patterns`&nbsp;`<Patterns` | Controls what type of skipped n-grams should be counted. Possible Values: <br/>&nbsp;&nbsp;&nbsp;&nbsp;`noskp`: No Skips <br/>&nbsp;&nbsp;&nbsp;&nbsp;`cmbskp`: Skips placed combinatorially at all positions (*Default*). <br/>**###TODO###**: addional options?
 `-c` | `--no-contcounts` | If set, will not aggreagte continuation counts.
  | `--keep-temp` | If set, will not delete temp files.
 
