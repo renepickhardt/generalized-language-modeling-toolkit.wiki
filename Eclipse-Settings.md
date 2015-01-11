@@ -68,9 +68,9 @@ To configure the *Additional actions* click `Configure...` on the the same page:
 
     Missing Code:
         [x] Add missing Annotations
-            [x] '@Override`
+            [x] '@Override'
                 [x] Implementations of interface methods (1.6 or higher)
-            [x] `@Deprecated`
+            [x] '@Deprecated'
 
     Unnecessary Code Tab:
         [x] Remove unused imports
@@ -78,4 +78,4 @@ To configure the *Additional actions* click `Configure...` on the the same page:
         [ ] Remove unused local variables
 
         [x] Remove unnecessary casts
-        [x] Remove unnecessary '$NON-NLS$` tags
+        [x] Remove unnecessary '$NON-NLS$' tags
