@@ -77,5 +77,5 @@ To configure the *Additional actions* click `Configure...` on the the same page:
         [ ] Remove unused private members
         [ ] Remove unused local variables
 
-        [x] Remove unnecessary cassts
+        [x] Remove unnecessary casts
         [x] Remove unnecessary '$NON-NLS$` tags
