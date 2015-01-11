@@ -1,1 +1,1 @@
-Welcome to the typology wiki!
+Welcome to the GLMTK wiki!
